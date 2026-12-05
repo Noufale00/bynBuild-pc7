@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10152a">
+  <meta name="description" content="Build your floating kingdom, merge magical crystals and discover new worlds.">
+  <title>GEM EMPIRE: RISE OF WORLDS</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Gem Empire home">
+        <span class="brand-mark">✦</span>
+        <span><b>GEM EMPIRE</b><small>RISE OF WORLDS</small></span>
+      </a>
+      <div class="top-actions">
+        <button id="langBtn" class="icon-btn" aria-label="Switch language">عربي</button>
+        <button id="soundBtn" class="icon-btn" aria-label="Toggle sound">♪</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="eyebrow">THE SKY KINGDOM AWAITS</p>
+          <h1 data-i18n="headline">Awaken your<br><span>Crystal Empire</span></h1>
+          <p class="hero-sub" data-i18n="subhead">Merge ancient crystals. Grow your island. Rule the skies.</p>
+          <div class="resources">
+            <div class="resource"><span class="resource-icon gold">◆</span><span><small data-i18n="gold">GOLD</small><b id="goldValue">120</b></span></div>
+            <div class="resource"><span class="resource-icon energy">⚡</span><span><small data-i18n="energy">ENERGY</small><b id="energyValue">20/20</b></span></div>
+            <div class="resource"><span class="resource-icon star">✦</span><span><small data-i18n="level">LEVEL</small><b id="levelValue">1</b></span></div>
+          </div>
+        </div>
+        <div class="island-scene" aria-label="Floating crystal island">
+          <div class="sky-orb orb-one"></div><div class="sky-orb orb-two"></div>
+          <div class="island-glow"></div>
+          <div class="floating-island">
+            <div class="island-top">
+              <div class="castle"><i></i><i></i><i></i><span>♜</span></div>
+              <div class="crystal crystal-big">✦</div>
+              <div class="tree tree-a">♠</div><div class="tree tree-b">♠</div>
+            </div>
+            <div class="island-rock"></div>
+            <div class="island-rock rock-small"></div>
+          </div>
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        </div>
+      </section>
+
+      <section class="game-layout">
+        <div class="board-panel panel">
+          <div class="section-heading">
+            <div><p class="eyebrow" data-i18n="workshop">THE WORKSHOP</p><h2 data-i18n="mergeTitle">Crystal Merge</h2></div>
+            <span class="level-pill"><span>✦</span> <span data-i18n="stage">STAGE</span> <b id="stageValue">1</b></span>
+          </div>
+          <p class="panel-hint" data-i18n="mergeHint">Tap an empty tile to summon a crystal. Merge two crystals of the same level.</p>
+          <div id="board" class="board" role="grid" aria-label="Crystal merge board"></div>
+          <div class="board-actions">
+            <button id="summonBtn" class="primary-btn"><span>✧</span><span data-i18n="summon">SUMMON CRYSTAL</span><b>⚡ 2</b></button>
+            <button id="shuffleBtn" class="secondary-btn"><span>⟳</span><span data-i18n="shuffle">SHUFFLE</span><b>◆ 30</b></button>
+          </div>
+          <p id="message" class="message" aria-live="polite" data-i18n="welcome">Your first crystal is waiting. Begin your empire!</p>
+        </div>
+
+        <aside class="side-column">
+          <section class="panel quest-panel">
+            <div class="section-heading compact"><div><p class="eyebrow" data-i18n="daily">DAILY OBJECTIVE</p><h2 data-i18n="questTitle">A Growing Realm</h2></div><span class="quest-icon">⚑</span></div>
+            <p data-i18n="questText">Create a level 3 crystal to earn a royal reward.</p>
+            <div class="progress-track"><span id="questProgress"></span></div>
+            <div class="quest-footer"><small id="questStatus">0 / 1</small><button id="claimBtn" class="claim-btn" disabled data-i18n="claim">CLAIM +50</button></div>
+          </section>
+          <section class="panel upgrade-panel">
+            <div class="section-heading compact"><div><p class="eyebrow" data-i18n="kingdom">KINGDOM</p><h2 data-i18n="upgradeTitle">Island Upgrade</h2></div><span class="upgrade-icon">⌂</span></div>
+            <div class="upgrade-art"><span>🏰</span><i>✦</i><i>✧</i></div>
+            <p data-i18n="upgradeText">Expand your floating kingdom and unlock its next tier.</p>
+            <div class="upgrade-footer"><span>◆ <b id="upgradeCost">100</b></span><button id="upgradeBtn" class="primary-btn small" data-i18n="upgrade">UPGRADE</button></div>
+            <small class="tier-label"><span data-i18n="islandTier">ISLAND TIER</span> <b id="tierValue">1</b></small>
+          </section>
+          <section class="panel tips-panel">
+            <p class="eyebrow" data-i18n="howTo">HOW TO PLAY</p>
+            <p data-i18n="tipText">Summon crystals, then tap one crystal and another of the same level to merge them. Higher levels reward more gold.</p>
+          </section>
+        </aside>
+      </section>
+    </main>
+    <footer><span>GEM EMPIRE © 2026</span><span data-i18n="footer">A small kingdom with infinite skies.</span><button id="resetBtn" class="text-btn" data-i18n="reset">RESET SAVE</button></footer>
+  </div>
+  <script src="./game.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+name: GEM EMPIRE - Web and Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gem-empire-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    name: Publish web game to GitHub Pages
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Prepare static website
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist/assets
+          cp index.html style.css game.js manifest.webmanifest sw.js dist/
+          cp -R assets/. dist/assets/
+          touch dist/.nojekyll
+          test -s dist/index.html
+          test -s dist/game.js
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  android:
+    name: Build installable Android debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify Java compiler is version 21
+        shell: bash
+        run: |
+          set -euo pipefail
+          java -version
+          javac -version
+          java -version 2>&1 | grep -q '21\.'
+          javac -version 2>&1 | grep -q '21\.'
+          echo "JAVA_HOME=$JAVA_HOME"
+      - name: Install JavaScript dependencies
+        run: npm install --no-audit --no-fund
+      - name: Validate game source
+        run: npm run check
+      - name: Prepare Capacitor web assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf www
+          mkdir -p www/assets
+          cp index.html style.css game.js manifest.webmanifest sw.js www/
+          cp -R assets/. www/assets/
+          test -s www/index.html
+          test -s www/game.js
+      - name: Generate Android project
+        run: npx cap add android
+      - name: Sync Android project
+        run: npx cap sync android
+      - name: Verify Gradle JVM
+        working-directory: android
+        run: ./gradlew --version
+      - name: Compile debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon --stacktrace clean assembleDebug
+      - name: Verify and collect APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK='android/app/build/outputs/apk/debug/app-debug.apk'
+          test -s "$APK"
+          mkdir -p apk-output
+          cp "$APK" apk-output/GEM-EMPIRE-debug.apk
+          ls -lh apk-output/GEM-EMPIRE-debug.apk
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GEM-EMPIRE-APK
+          path: apk-output/GEM-EMPIRE-debug.apk
+          if-no-files-found: error
+          retention-days: 14

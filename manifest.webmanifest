@@ -1,0 +1,19 @@
+{
+  "name": "GEM EMPIRE: RISE OF WORLDS",
+  "short_name": "GEM EMPIRE",
+  "description": "Merge magical crystals and grow your floating kingdom.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1020",
+  "theme_color": "#10152a",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
